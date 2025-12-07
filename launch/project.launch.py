@@ -15,7 +15,7 @@ def generate_launch_description():
     """
     # Get config data
     pkg_share = get_package_share_directory("busch")
-    calib_file_path = os.path.join(pkg_share, "config", "ost.yaml")
+    calib_file_path = os.path.join(pkg_share, "config", "ost234.yaml")
     calib_url = f"file://{calib_file_path}"
 
     # Get roomba driver
