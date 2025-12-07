@@ -36,6 +36,34 @@ def generate_launch_description():
             ("image_raw", "/camera/image_raw"),
             ("camera_info", "/camera/camera_info"),
         ],
+    ),
+
+    visual_features_node = Node(
+        package="busch",
+        executable="visual_features",
+        name="visual_features_node",
+        parameters=[
+            {
+                "hue_min": 0,
+                "hue_max": 179,
+                "sat_min": 100,
+                "val_min": 60,
+                "debug_gui": True
+            }
+        ]
+    ),
+
+    reactive_controller_node = Node(
+        package="busch",
+        executable="reactive_controller",
+        name="reactive_controller",
+        parameters=[
+            {
+                "threshold": 0.2,
+                "turn_speed": 0.5,
+                "threshold": 0.4
+            }
+        ],
     )
 
     return LaunchDescription([camera_node])
