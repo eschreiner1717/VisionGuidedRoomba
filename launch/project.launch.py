@@ -13,7 +13,7 @@ def generate_launch_description():
     This launch file starts the following nodes:
      - v4l2_camera_node
     """
-    pkg_share = get_package_share_directory('robot_learning')
+    pkg_share = get_package_share_directory('busch')
     calib_file_path = os.path.join(pkg_share, 'config', 'ost.yaml')
     calib_url = f"file://{calib_file_path}"
 
