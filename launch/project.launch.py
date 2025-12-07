@@ -6,7 +6,7 @@ from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch.actions import SetEnvironmentVariable
 from launch.actions import SetEnvironmentVariable, IncludeLaunchDescription
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.launch_description_sources import XMLLaunchDescriptionSource
 
 
 def generate_launch_description():
@@ -27,7 +27,7 @@ def generate_launch_description():
     set_domain = SetEnvironmentVariable("ROS_DOMAIN_ID", "100")
 
     create_driver = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(create_launch_path)
+        XMLLaunchDescriptionSource(create_launch_path)
     )
 
     camera_node = Node(
