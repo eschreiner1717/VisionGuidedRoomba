@@ -21,6 +21,10 @@ class VisualFeaturesNode(Node):
             Float32MultiArray, "/visual_features", 10
         )
 
+        self.debug_publisher = self.create_publisher(
+            Image, "/visual_features/debug_view", 10
+        )
+
         # Parameters
         # Hue (all colors)
         self.declare_parameter("hue_min", 0)
@@ -100,23 +104,33 @@ class VisualFeaturesNode(Node):
         self.publisher.publish(msg_out)
 
         if debug:
-            self.show_debug_window(cv_image, mask, width, w_third, features)
+            self.publish_debug_image(cv_image, mask, width, w_third, features)
 
 
-    def show_debug_window(self, img, mask, width, w_third, feats):
-        # Draw lines to show the 3 sectors
+    def publish_debug_image(self, img, mask, width, w_third, feats):
+        # Draw lines
         cv2.line(img, (w_third, 0), (w_third, img.shape[0]), (0, 255, 0), 2)
         cv2.line(img, (2*w_third, 0), (2*w_third, img.shape[0]), (0, 255, 0), 2)
         
-        # Display the "seen" data on screen
-        text = f"L: {feats[0]:.0f} ({feats[3]:.2f}) | C: {feats[1]:.0f} ({feats[4]:.2f}) | R: {feats[2]:.0f} ({feats[5]:.2f})"
-        cv2.putText(img, text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
-        cv2.putText(img, f"Prox: {feats[6]:.2f}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+        # Annotate text
+        text = f"L:{feats[3]:.2f} C:{feats[4]:.2f} R:{feats[5]:.2f}"
+        cv2.putText(img, text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+        cv2.putText(img, f"Prox: {feats[6]:.2f}", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
 
-        # Show raw image and mask
-        cv2.imshow("Robot View", img)
-        cv2.imshow("Obstacle Mask", mask)
-        cv2.waitKey(1)
+        # Optional: Highlight the mask on the main image for better visibility
+        # Make the mask red and overlay it
+        colored_mask = cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)
+        colored_mask[:, :, 0] = 0 # Zero out Blue
+        colored_mask[:, :, 1] = 0 # Zero out Green
+        # (Red channel remains from the grayscale conversion)
+        
+        # Blend: 70% original image, 30% red mask
+        debug_output = cv2.addWeighted(img, 0.7, colored_mask, 0.3, 0)
+
+        # Publish
+        out_msg = self.bridge.cv2_to_imgmsg(debug_output, encoding="bgr8")
+        self.debug_publisher.publish(out_msg)
+
 
 
 def main(args=None):
