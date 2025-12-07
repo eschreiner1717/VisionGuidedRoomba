@@ -4,7 +4,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-
+from launch.actions import SetEnvironmentVariable
 
 
 def generate_launch_description():
@@ -16,6 +16,8 @@ def generate_launch_description():
     pkg_share = get_package_share_directory('busch')
     calib_file_path = os.path.join(pkg_share, 'config', 'ost.yaml')
     calib_url = f"file://{calib_file_path}"
+
+    SetEnvironmentVariable('ROS_DOMAIN_ID', '100'),
 
     camera_node = Node(
         package="v4l2_camera",
