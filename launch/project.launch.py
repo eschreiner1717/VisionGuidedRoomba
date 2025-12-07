@@ -20,7 +20,7 @@ def generate_launch_description():
 
     # Get roomba driver
     create_pkg_share = get_package_share_directory("create_bringup")
-    create_launch_path = os.path.join(create_pkg_share, "launch", "create_2.launch")
+    create_launch_path = os.path.join(create_pkg_share, "launch", "create_2.launch.xml")
 
     # Actions
 
