@@ -24,9 +24,9 @@ setup(
     tests_require=["pytest"],
     entry_points={
         "console_scripts": [
-            "visual_features = robot_learning.visual_features:main",
-            "reactive_controller = robot_learning.reactive_controller:main",
-            "learned_controller = robot_learning.learned_controller:main",
+            "visual_features = busch.visual_features:main",
+            "reactive_controller = busch.reactive_controller:main",
+            "learned_controller = busch.learned_controller:main",
         ],
     },
 )
