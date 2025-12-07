@@ -68,7 +68,7 @@ def generate_launch_description():
         package="busch",
         executable="reactive_controller",
         name="reactive_controller",
-        parameters=[{"threshold": 0.2, "max_speed": 0.5, "turn_speed": 0.4}],
+        parameters=[{"max_speed": 0.2, "turn_speed": 0.5, "threshold": 0.4}],
     )
 
     return LaunchDescription(
