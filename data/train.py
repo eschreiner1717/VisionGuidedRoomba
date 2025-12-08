@@ -70,7 +70,7 @@ def main():
     
     # Initialize Model
     model = ObstacleNet()
-    criterion = nn.MSELoss() # [cite: 125]
+    criterion = nn.MSELoss()
     optimizer = optim.Adam(model.parameters(), lr=0.01)
 
     print("Starting Training...")

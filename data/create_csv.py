@@ -37,7 +37,7 @@ def main():
                 
                 elif topic == '/cmd_vel' and last_feats is not None:
                     cmd = deserialize_message(data, Twist)
-                    # Filter: Only save if we are actually moving (ignore idle noise)
+                    # Filter: Ignore
                     if abs(cmd.linear.x) > 0.01 or abs(cmd.angular.z) > 0.01:
                         row = list(last_feats) + [cmd.linear.x, cmd.angular.z]
                         writer.writerow(row)
