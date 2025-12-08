@@ -24,8 +24,8 @@ class ObstacleNet(nn.Module):
         x = self.relu(self.fc2(x))
         x = self.fc3(x)
 
-        lin_x = self.sigmoid(x[:, 0]) * 0.10  # Max speed 0.20 m/s
-        ang_z = self.tanh(x[:, 1]) * 0.20  # Max turn 0.3 rad/s
+        lin_x = self.sigmoid(x[:, 0]) * 0.20  # Max speed 0.20 m/s
+        ang_z = self.tanh(x[:, 1]) * 0.30  # Max turn 0.3 rad/s
         return torch.stack((lin_x, ang_z), dim=1)
 
 
@@ -36,7 +36,7 @@ class LearnedController(Node):
         # Load Model
         self.model = ObstacleNet()
         pkg_share = get_package_share_directory("busch")
-        model_path = os.path.join(pkg_share, "models", "model1.pth")
+        model_path = os.path.join(pkg_share, "models", "model2.pth")
 
         # EMERGENCY FALLBACK: Just put the path
         # model_path = '/home/student/ros2_ws/src/busch/models/model.pth'
