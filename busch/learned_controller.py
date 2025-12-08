@@ -36,7 +36,7 @@ class LearnedController(Node):
         # Load Model
         self.model = ObstacleNet()
         pkg_share = get_package_share_directory("busch")
-        model_path = os.path.join(pkg_share, "models", "model.pth")
+        model_path = os.path.join(pkg_share, "models", "model1.pth")
 
         # EMERGENCY FALLBACK: Just put the path
         # model_path = '/home/student/ros2_ws/src/busch/models/model.pth'
