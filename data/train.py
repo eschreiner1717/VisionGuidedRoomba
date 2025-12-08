@@ -3,6 +3,7 @@ import torch.nn as nn
 import torch.optim as optim
 import pandas as pd
 import numpy as np
+import os
 from torch.utils.data import Dataset, DataLoader
 from sklearn.model_selection import train_test_split
 
@@ -47,7 +48,8 @@ class RobotDataset(Dataset):
 def main():
     # Load Data
     try:
-        df = pd.read_csv('training_data.csv')
+        file_path = os.path.join('batch2', 'training_data.csv')
+        df = pd.read_csv(file_path)
     except FileNotFoundError:
         print("Error: training_data.csv not found! Run create_csv.py first.")
         return
