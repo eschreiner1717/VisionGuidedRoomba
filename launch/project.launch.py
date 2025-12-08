@@ -64,11 +64,17 @@ def generate_launch_description():
         ],
     )
 
-    reactive_controller = Node(
+    # reactive_controller = Node(
+    #     package="busch",
+    #     executable="reactive_controller",
+    #     name="reactive_controller",
+    #     parameters=[{"max_speed": 0.2, "turn_speed": 0.5, "threshold": 0.4}],
+    # )
+
+    learned_controller = Node(
         package="busch",
-        executable="reactive_controller",
-        name="reactive_controller",
-        parameters=[{"max_speed": 0.2, "turn_speed": 0.5, "threshold": 0.4}],
+        executable="learned_controller",
+        name="learned_controller",
     )
 
     return LaunchDescription(
@@ -77,6 +83,7 @@ def generate_launch_description():
             create_driver,
             camera_node,
             visual_features_node,
-            reactive_controller,
+            # reactive_controller,
+            learned_controller,
         ]
     )
