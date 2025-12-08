@@ -36,6 +36,9 @@ class VisualFeaturesNode(Node):
         # Value (ignore dark shadows)
         self.declare_parameter("val_min", 60)
 
+        # Filter out noise
+        self.declare_parameter("min_contour_area", 100)
+
         self.declare_parameter('debug_gui', True) # Set to False for the real demo
 
         self.bridge = CvBridge()
@@ -55,6 +58,7 @@ class VisualFeaturesNode(Node):
         h_max = self.get_parameter('hue_max').value
         s_min = self.get_parameter('sat_min').value
         v_min = self.get_parameter('val_min').value
+        min_area = self.get_parameter('min_contour_area').value
         debug = self.get_parameter('debug_gui').value
 
         # Image Processing
@@ -64,7 +68,19 @@ class VisualFeaturesNode(Node):
         lower_bound = np.array([h_min, s_min, v_min])
         upper_bound = np.array([h_max, 255, 255])
 
-        mask = cv2.inRange(hsv, lower_bound, upper_bound)
+        raw_mask = cv2.inRange(hsv, lower_bound, upper_bound)
+
+        contours, _ = cv2.findContours(raw_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        
+        mask = np.zeros_like(raw_mask)
+
+        # Draw only the big contours onto the clean mask
+        for cnt in contours:
+            area = cv2.contourArea(cnt)
+            if area > min_area:
+                # Draw this contour as solid white (255) on the clean mask
+                cv2.drawContours(mask, [cnt], -1, 255, thickness=cv2.FILLED)
+        
 
         # Sector Analysis (Where is it?)
         # Classify obstacles as being in thirds of the image
