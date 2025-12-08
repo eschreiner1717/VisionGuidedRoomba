@@ -25,7 +25,7 @@ class ObstacleNet(nn.Module):
         x = self.fc3(x)
 
         lin_x = self.sigmoid(x[:, 0]) * 0.20  # Max speed 0.20 m/s
-        ang_z = self.tanh(x[:, 1]) * 0.30  # Max turn 0.3 rad/s
+        ang_z = self.tanh(x[:, 1]) * 0.60  # Max turn 0.3 rad/s
         return torch.stack((lin_x, ang_z), dim=1)
 
 
