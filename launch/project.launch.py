@@ -64,12 +64,12 @@ def generate_launch_description():
         ],
     )
 
-    # reactive_controller = Node(
-    #     package="busch",
-    #     executable="reactive_controller",
-    #     name="reactive_controller",
-    #     parameters=[{"max_speed": 0.2, "turn_speed": 0.5, "threshold": 0.4}],
-    # )
+    reactive_controller = Node(
+        package="busch",
+        executable="reactive_controller",
+        name="reactive_controller",
+        parameters=[{"max_speed": 0.2, "turn_speed": 0.5, "threshold": 0.4}],
+    )
 
     learned_controller = Node(
         package="busch",
