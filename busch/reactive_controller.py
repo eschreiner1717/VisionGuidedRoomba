@@ -28,6 +28,7 @@ class ReactiveController(Node):
         left_den = feats[3]
         center_den = feats[4]
         right_den = feats[5]
+        proximity = feats[6]
 
         thresh = self.get_parameter("threshold").value
         max_speed = self.get_parameter("max_speed").value
@@ -35,8 +36,17 @@ class ReactiveController(Node):
 
         cmd = Twist()
 
+        if proximity > 0.7: 
+            self.get_logger().warning(f"TOO CLOSE! Reversing (Prox: {proximity:.2f})")
+            cmd.linear.x = -0.05  # Back up slowly
+            # Turn slightly away from the densest side while reversing
+            if left_den > right_den:
+                cmd.angular.z = -turn_speed * 0.5
+            else:
+                cmd.angular.z = turn_speed * 0.5
+
         # Case 1: Center is blocked
-        if center_den > thresh:
+        elif center_den > thresh:
             self.get_logger().info(f"OBSTACLE CENTER! ({center_den:.2f})")
             cmd.linear.x = 0.0
             # Turn away from the side that has more obstacles
@@ -48,13 +58,13 @@ class ReactiveController(Node):
         # Case 2: Left side blocked
         elif left_den > thresh:
             self.get_logger().info("Avoiding Left...")
-            cmd.linear.x = 0.1  # Slow down
+            cmd.linear.x = 0.0  # Stop
             cmd.angular.z = -turn_speed * 0.5  # Turn Right gently
 
         # Case 3: Right side blocked
         elif right_den > thresh:
             self.get_logger().info("Avoiding Right...")
-            cmd.linear.x = 0.1  # Slow down
+            cmd.linear.x = 0.0  # Stop
             cmd.angular.z = turn_speed * 0.5  # Turn Left gently
 
         # Case 4: All Clear
