@@ -13,7 +13,7 @@ class ReactiveController(Node):
         # Parameters
         self.declare_parameter("max_speed", 0.1)  # Meters/sec
         self.declare_parameter("turn_speed", 0.7)  # Rad/sec
-        self.declare_parameter("threshold", 0.4)  # How much "obstacle" triggers a turn
+        self.declare_parameter("threshold", 0.3)  # How much "obstacle" triggers a turn
 
         self.subscription = self.create_subscription(
             Float32MultiArray, "/visual_features", self.features_callback, 10
