@@ -83,7 +83,7 @@ def generate_launch_description():
             create_driver,
             camera_node,
             visual_features_node,
-            # reactive_controller,
-            learned_controller,
+            reactive_controller,
+            # learned_controller,
         ]
     )
