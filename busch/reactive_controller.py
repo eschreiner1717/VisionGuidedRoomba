@@ -11,8 +11,8 @@ class ReactiveController(Node):
         super().__init__("reactive_controller")
 
         # Parameters
-        self.declare_parameter("max_speed", 0.1)  # Meters/sec
-        self.declare_parameter("turn_speed", 0.7)  # Rad/sec
+        self.declare_parameter("max_speed", 0.05)  # Meters/sec
+        self.declare_parameter("turn_speed", 0.6)  # Rad/sec
         self.declare_parameter("threshold", 0.3)  # How much "obstacle" triggers a turn
 
         self.subscription = self.create_subscription(
