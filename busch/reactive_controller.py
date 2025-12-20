@@ -36,17 +36,8 @@ class ReactiveController(Node):
 
         cmd = Twist()
 
-        if proximity > 0.7: 
-            self.get_logger().warning(f"TOO CLOSE! Reversing (Prox: {proximity:.2f})")
-            cmd.linear.x = -0.05  # Back up slowly
-            # Turn slightly away from the densest side while reversing
-            if left_den > right_den:
-                cmd.angular.z = -turn_speed * 0.5
-            else:
-                cmd.angular.z = turn_speed * 0.5
-
         # Case 1: Center is blocked
-        elif center_den > thresh:
+        if center_den > thresh:
             self.get_logger().info(f"OBSTACLE CENTER! ({center_den:.2f})")
             cmd.linear.x = 0.0
             # Turn away from the side that has more obstacles
