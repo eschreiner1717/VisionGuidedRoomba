@@ -49,14 +49,14 @@ class ReactiveController(Node):
         # Case 2: Left side blocked
         elif left_den > thresh:
             self.get_logger().info("Avoiding Left...")
-            cmd.linear.x = 0.0  # Stop
-            cmd.angular.z = -turn_speed * 0.5  # Turn Right gently
+            cmd.linear.x = 0.05  # Slow down
+            cmd.angular.z = -turn_speed  # Turn Right
 
         # Case 3: Right side blocked
         elif right_den > thresh:
             self.get_logger().info("Avoiding Right...")
-            cmd.linear.x = 0.0  # Stop
-            cmd.angular.z = turn_speed * 0.5  # Turn Left gently
+            cmd.linear.x = 0.05  # Slow down
+            cmd.angular.z = turn_speed  # Turn Left
 
         # Case 4: All Clear
         else:
